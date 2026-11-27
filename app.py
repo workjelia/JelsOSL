@@ -2,6 +2,7 @@ import streamlit as st
 
 import kalkulator_bunker
 import noon_report_converter
+import sky1mas_converter
 
 # Konfigurasi Halaman & Tema Serba Pink
 st.set_page_config(page_title="Kalkulator Bunker", page_icon="", layout="wide")
@@ -82,10 +83,15 @@ with st.sidebar:
         st.session_state.logged_in = False
         st.rerun()
 
-tab_kalkulator, tab_converter = st.tabs(["⛽ Kalkulator Bunker", "🚢 Converter Noon Report"])
+tab_kalkulator, tab_converter, tab_sky1mas = st.tabs(
+    ["Bunker Calculator", "Noon Report Converter", "Sky1MAS Converter"]
+)
 
 with tab_kalkulator:
     kalkulator_bunker.render()
 
 with tab_converter:
     noon_report_converter.render()
+
+with tab_sky1mas:
+    sky1mas_converter.render()
