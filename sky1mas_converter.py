@@ -133,9 +133,8 @@ def render():
     """Dipanggil dari app.py di dalam tab Sky1MAS Converter."""
     ss = st.session_state
     st.header("**Sky1MAS Converter**")
-    st.caption("Upload data posisi kapal, centang baris Departure dan Arrival, lalu salin hasilnya ke Excel.")
 
-    uploaded = st.file_uploader("Upload file (.xls, .xlsx, .csv)", type=["xls", "xlsx", "csv"], key="sky_file")
+    uploaded = st.file_uploader("Upload file (.xls)", type=["xls", "xlsx", "csv"], key="sky_file")
     if uploaded is None:
         st.info("Kolom yang dibutuhkan: Event Time, Latitude, Longitude, Speed.")
         return  # jangan pakai st.stop() di sini, nanti tab lain ikut berhenti
@@ -167,13 +166,13 @@ def render():
 
     st.subheader("Pilih Departure dan Arrival")
     if arr is not None:
-        st.caption("Baris tercentang dipakai untuk perhitungan. Klik centang lagi untuk memulai pilihan baru.")
+        st.caption("Baris tercentang dipakai untuk perhitungan.")
     elif dep is not None:
         st.caption(f"Departure: baris {dep + 1}. Sekarang centang baris Arrival.")
     else:
-        st.caption("Centang baris Departure, lalu baris Arrival. Baris di antaranya ikut tercentang.")
+        st.caption("Centang baris Departure, lalu baris Arrival.")
     st.button("Hapus pilihan", key="sky_reset", on_click=_clear, args=(n,))
-    st.caption("Urutan kolom: No · Event Time · Latitude · Longitude · Speed · Peran · Distance (NM)")
+    st.caption("No · Event Time · Latitude · Longitude · Speed")
 
     times = df["Event Time"].dt.strftime(TIME_FMT)
     with st.container(height=360):
@@ -192,14 +191,12 @@ def render():
         return
 
     if dep > 0 and df["Speed"][dep - 1] == 0 and df["Speed"][dep] > 0:
-        st.info("Jarak dihitung mulai dari baris Departure. Kalau kapal sebenarnya berangkat sebelum baris ini, "
-                "pilih baris sebelumnya (kapal masih diam).")
+        st.info("")
 
     st.subheader("Hasil")
-    comma = st.checkbox("Desimal pakai koma (Excel Indonesia)", key="sky_comma")
+    comma = st.checkbox("Desimal dinyatakan dalam ","", key="sky_comma")
     vals = compute_result(df, dep, arr, comma)
     labels = ["Average speed", "Total distance", " ", "Arrival time", "Departure time", "  ", "   ", "Sailing time (hari)"]
     st.dataframe(pd.DataFrame([vals], columns=labels), hide_index=True)
-    st.caption("Klik ikon salin di pojok kanan atas kotak, lalu tempel ke Excel (Ctrl+V). "
-               "Yang tersalin hanya barisan nilai, tanpa judul kolom.")
+    st.caption("Salin di pojok kanan atas dan tempel ke Excel.")
     st.code("\t".join(vals), language=None)
