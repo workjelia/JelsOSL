@@ -2,3 +2,5 @@ streamlit
 openpyxl
 pandas
 numpy
+lxml
+xlrd
