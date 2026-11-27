@@ -7,7 +7,7 @@ import streamlit as st
 
 def render():
     """Kalkulator Bunker (isi sama seperti kode aslimu, hanya dibungkus fungsi)."""
-    st.title("Kalkulator Bunker")
+    st.header("Bunker Calculator")
 
     # Pilihan Kapal
     pilihan_kapal = st.selectbox(
