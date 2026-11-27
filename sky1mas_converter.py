@@ -194,7 +194,7 @@ def render():
         st.info("")
 
     st.subheader("Hasil")
-    comma = st.checkbox("Desimal dinyatakan dalam ","", key="sky_comma")
+    comma = st.checkbox("Desimal dinyatakan dalam ,", key="sky_comma")
     vals = compute_result(df, dep, arr, comma)
     labels = ["Average speed", "Total distance", " ", "Arrival time", "Departure time", "  ", "   ", "Sailing time (hari)"]
     st.dataframe(pd.DataFrame([vals], columns=labels), hide_index=True)
