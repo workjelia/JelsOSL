@@ -136,7 +136,7 @@ def render():
 
     uploaded = st.file_uploader("Upload file (.xls)", type=["xls", "xlsx", "csv"], key="sky_file")
     if uploaded is None:
-        st.info("Kolom yang dibutuhkan: Event Time, Latitude, Longitude, Speed.")
+        st.info("Belum ada file")
         return  # jangan pakai st.stop() di sini, nanti tab lain ikut berhenti
 
     data = uploaded.getvalue()
