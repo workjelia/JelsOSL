@@ -132,7 +132,7 @@ def _clear(n: int):
 def render():
     """Dipanggil dari app.py di dalam tab Sky1MAS Converter."""
     ss = st.session_state
-    st.header("Sky1MAS Converter")
+    st.header("**Sky1MAS Converter**")
     st.caption("Upload data posisi kapal, centang baris Departure dan Arrival, lalu salin hasilnya ke Excel.")
 
     uploaded = st.file_uploader("Upload file (.xls, .xlsx, .csv)", type=["xls", "xlsx", "csv"], key="sky_file")
