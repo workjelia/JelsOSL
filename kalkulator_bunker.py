@@ -116,7 +116,7 @@ def render():
         if st.button("Jalankan Perhitungan"):
             try:
                 # Hitung Durasi (dalam hari) antar baris waktu
-                df_clean["Duration_Days"] = (
+                df_clean["Duration_Days"]*24 = (
                     df_clean["Datetime"].diff().dt.total_seconds() / 86400
                 )
                 df_clean.loc[0, "Duration_Days"] = 0.0
