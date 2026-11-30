@@ -116,7 +116,7 @@ def render():
         if st.button("Jalankan Perhitungan"):
             try:
                 # Hitung Durasi (dalam hari) antar baris waktu
-                df_clean["Duration_Days"]*24 = (
+                df_clean["Duration_Days"] = (
                     df_clean["Datetime"].diff().dt.total_seconds() / 86400
                 )
                 df_clean.loc[0, "Duration_Days"] = 0.0
@@ -195,7 +195,7 @@ def render():
                     df_clean["ME_AE_Liter"] = (
                         a
                         * np.exp(b * (df_clean["RPM"].shift(1) / 1000))
-                        * df_clean["Duration_Days"]
+                        * df_clean["Duration_Days"]*24
                     )
                     total_liter_falcon = df_clean["ME_AE_Liter"].sum()
                     # Liter -> MT (kebalikan dari konversi MT -> Liter yang dipakai kapal lain)
