@@ -4,6 +4,15 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+# Densitas untuk konversi MT <-> Liter
+DENSITY = 0.8355
+
+# Koefisien FALCON 19: Liter/hari = a * exp(b * RPM / 1000)  (sudah ME + AE)
+FALCON_COEF = {
+    "Laden": {"a": 26.419975, "b": 9.776777},
+    "Ballast": {"a": 24.883681, "b": 9.924038},
+}
+
 
 def render():
     """Kalkulator Bunker (isi sama seperti kode aslimu, hanya dibungkus fungsi)."""
@@ -20,6 +29,11 @@ def render():
             "SEAGULL 351",
         ],
     )
+
+    # Pilihan kondisi muatan (khusus FALCON 19)
+    kondisi = None
+    if pilihan_kapal == "FALCON 19":
+        kondisi = st.radio("Pilih Kondisi:", ["Laden", "Ballast"], horizontal=True)
 
     # Pilihan Metode Input
     metode_input = st.radio(
@@ -114,6 +128,9 @@ def render():
                 min_time = df_clean["Datetime"].min()
                 total_hours = (max_time - min_time).total_seconds() / 3600
 
+                # Untuk FALCON 19, total liter dihitung langsung dari rumus
+                total_liter_falcon = None
+
                 # Hitung ME / AE berdasarkan jenis kapal
                 if pilihan_kapal == "MPMT XII / MPMT XV":
                     c1, c2 = 0.334336, 3.92556
@@ -172,25 +189,36 @@ def render():
                     total_me_ae = round(total_me + total_ae, 3)
 
                 elif pilihan_kapal == "FALCON 19":
-                    c3, c4 = 0.229405, 12.113255
-                    df_clean["ME"] = (
-                        c3
-                        * np.exp(c4 * (df_clean["RPM"].shift(1) / 1000))
+                    # Rumus: Liter/hari = a * exp(b * RPM / 1000), hasil sudah ME + AE (Liter)
+                    a = FALCON_COEF[kondisi]["a"]
+                    b = FALCON_COEF[kondisi]["b"]
+                    df_clean["ME_AE_Liter"] = (
+                        a
+                        * np.exp(b * (df_clean["RPM"].shift(1) / 1000))
                         * df_clean["Duration_Days"]
                     )
-                    total_me = round(df_clean["ME"].sum(), 3)
-                    total_ae = round(steaming_time * 0.7, 3)
-                    total_me_ae = round(total_me + total_ae, 3)
+                    total_liter_falcon = df_clean["ME_AE_Liter"].sum()
+                    # Liter -> MT (kebalikan dari konversi MT -> Liter yang dipakai kapal lain)
+                    total_me_ae = round(total_liter_falcon * DENSITY / 1000, 3)
+                    total_me = None
+                    total_ae = None
 
                 # --- PERHITUNGAN LITER PER HOUR ---
-                # Conversion MT to Liter = (MT / 0.8355) * 1000
                 if total_hours > 0:
-                    total_liter = (total_me_ae / 0.8355) * 1000
+                    if total_liter_falcon is not None:
+                        # FALCON 19: hasil sudah dalam liter, tidak perlu konversi lagi
+                        total_liter = total_liter_falcon
+                    else:
+                        # Conversion MT to Liter = (MT / 0.8355) * 1000
+                        total_liter = (total_me_ae / DENSITY) * 1000
                     liter_per_hour = round(total_liter / total_hours, 3)
                 else:
                     liter_per_hour = 0.0
 
                 # --- TAMPILAN HASIL ---
+                if pilihan_kapal == "FALCON 19":
+                    st.caption(f"Kondisi: {kondisi}")
+
                 if total_me is not None and total_ae is not None:
                     st.success(
                         f"**Steaming Time:** {steaming_time:.3f} Hari | "
