@@ -238,7 +238,7 @@ def render():
         return
 
     st.subheader("Hasil")
-    comma = st.checkbox("Desimal pakai koma (Excel Indonesia)", key="mit_comma")
+    comma = st.checkbox("Desimal dinyatakan dalam ,", key="mit_comma")
     vals = compute_result(df, dep, arr, comma)
     labels = ["Average speed", "Total distance", " ", "Arrival time", "Departure time",
               "Arrival position", "Departure position", "Sailing time (hari)"]
