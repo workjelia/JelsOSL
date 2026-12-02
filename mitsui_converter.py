@@ -237,10 +237,6 @@ def render():
     if arr is None:
         return
 
-    if dep > 0 and df["Speed"][dep - 1] < MOVING_KN <= df["Speed"][dep]:
-        st.info("Jarak baris Departure tidak dihitung (itu jarak dari titik sebelumnya). Kalau kapal sebenarnya "
-                "berangkat sebelum baris ini, pilih baris sebelumnya (kapal masih diam).")
-
     st.subheader("Hasil")
     comma = st.checkbox("Desimal pakai koma (Excel Indonesia)", key="mit_comma")
     vals = compute_result(df, dep, arr, comma)
