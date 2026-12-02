@@ -186,9 +186,9 @@ def render():
     ss = st.session_state
     st.header("Mitsui Converter")
 
-    uploaded = st.file_uploader("Upload file (.xls, .xlsx, .csv)", type=["xls", "xlsx", "csv"], key="mit_file")
+    uploaded = st.file_uploader("Upload file", type=["xls", "xlsx", "csv"], key="mit_file")
     if uploaded is None:
-        st.info("Kolom yang dibutuhkan: Date, Proximity, Speed, Distance Moving.")
+        st.info("Belum ada file")
         return  # jangan pakai st.stop() di sini, nanti tab lain ikut berhenti
 
     data = uploaded.getvalue()
@@ -201,8 +201,6 @@ def render():
     if n < 2:
         st.warning("Data kurang dari 2 baris.")
         return
-    if vessel:
-        st.caption(f"Kapal: {vessel}")
 
     # file baru -> pilihan default: baris pertama Speed >= 1 knot sampai baris terakhir
     sig = hashlib.md5(data).hexdigest()
@@ -215,13 +213,13 @@ def render():
 
     st.subheader("Pilih Departure dan Arrival")
     if arr is not None:
-        st.caption("Baris tercentang dipakai untuk perhitungan. Klik centang lagi untuk memulai pilihan baru.")
+        st.caption("Baris tercentang dipakai untuk perhitungan.")
     elif dep is not None:
         st.caption(f"Departure: baris {dep + 1}. Sekarang centang baris Arrival.")
     else:
         st.caption("Centang baris Departure, lalu baris Arrival. Baris di antaranya ikut tercentang.")
     st.button("Hapus pilihan", key="mit_reset", on_click=_clear, args=(n,))
-    st.caption("Urutan kolom: No · Date · Proximity · Speed · Peran · Distance Moving (NM)")
+    st.caption("No · Date · Proximity · Speed · Peran · Distance Moving (NM)")
 
     times = df["Date"].dt.strftime(TIME_FMT)
     with st.container(height=360):
