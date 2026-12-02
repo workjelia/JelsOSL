@@ -243,6 +243,5 @@ def render():
     labels = ["Average speed", "Total distance", " ", "Arrival time", "Departure time",
               "Arrival position", "Departure position", "Sailing time (hari)"]
     st.dataframe(pd.DataFrame([vals], columns=labels), hide_index=True)
-    st.caption("Klik ikon salin di pojok kanan atas kotak, lalu tempel ke Excel (Ctrl+V). "
-               "Yang tersalin hanya barisan nilai, tanpa judul kolom.")
+    st.caption("Salin di pojok kanan atas dan tempel ke Excel.")
     st.code("\t".join(vals), language=None)
