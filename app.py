@@ -85,7 +85,7 @@ with st.sidebar:
         st.rerun()
 
 tab_kalkulator, tab_converter, tab_sky1mas, tab_mitsui = st.tabs(
-    ["Bunker Calculator", "Noon Report Converter", "Sky1MAS Converter", "Mitsui Converter"]
+    ["Bunker Calculator", "Noon Report Converter", "Sky1MAS Calculator", "Mitsui Calculator"]
 )
 
 with tab_kalkulator:
