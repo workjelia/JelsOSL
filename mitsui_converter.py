@@ -185,7 +185,6 @@ def render():
     """Dipanggil dari app.py di dalam tab Mitsui Converter."""
     ss = st.session_state
     st.header("Mitsui Converter")
-    st.caption("Upload vessel report Mitsui, centang baris Departure dan Arrival, lalu salin hasilnya ke Excel.")
 
     uploaded = st.file_uploader("Upload file (.xls, .xlsx, .csv)", type=["xls", "xlsx", "csv"], key="mit_file")
     if uploaded is None:
