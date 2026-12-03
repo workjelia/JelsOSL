@@ -134,7 +134,7 @@ def render():
     ss = st.session_state
     st.header("**Sky1MAS Converter**")
 
-    uploaded = st.file_uploader("Upload file (.xls)", type=["xls", "xlsx", "csv"], key="sky_file")
+    uploaded = st.file_uploader("Upload file", type=["xls", "xlsx", "csv"], key="sky_file")
     if uploaded is None:
         st.info("Belum ada file")
         return  # jangan pakai st.stop() di sini, nanti tab lain ikut berhenti
