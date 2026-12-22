@@ -1,5 +1,6 @@
 import streamlit as st
 
+import ews_converter
 import kalkulator_bunker
 import mitsui_converter
 import noon_report_converter
@@ -84,8 +85,8 @@ with st.sidebar:
         st.session_state.logged_in = False
         st.rerun()
 
-tab_kalkulator, tab_converter, tab_sky1mas, tab_mitsui = st.tabs(
-    ["Bunker Calculator", "Noon Report Converter", "Sky1MAS Calculator", "Mitsui Calculator"]
+tab_kalkulator, tab_converter, tab_sky1mas, tab_mitsui, tab_ews = st.tabs(
+    ["Bunker Calculator", "Noon Report Converter", "Sky1MAS Calculator", "Mitsui Calculator", "EWS Converter"]
 )
 
 with tab_kalkulator:
@@ -99,3 +100,6 @@ with tab_sky1mas:
 
 with tab_mitsui:
     mitsui_converter.render()
+
+with tab_ews:
+    ews_converter.render()
