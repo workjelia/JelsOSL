@@ -234,10 +234,15 @@ def render():
     c1, c2 = st.columns(2)
     header = c1.checkbox("Sertakan 2 baris header", key="ews_header")
     koma = c2.checkbox("Desimal pakai koma", key="ews_koma")
-    lines = [DB[2:], RAW[2:]] if header else []
-    lines += [[cell_text(v, koma) for v in row[2:]] for row in df.itertuples(index=False, name=None)]
-    st.caption("Klik ikon salin di pojok kanan atas kotak, lalu tempel ke Excel.")
-    st.code("\n".join("\t".join(x) for x in lines), language=None)
+    st.caption("Klik ikon salin di pojok kanan atas tiap kotak, lalu tempel ke Excel.")
+    rows = list(df.itertuples(index=False, name=None))
+    # Kapal dan Noon (WIB) tidak ikut disalin; blok 2 mulai dari Potensi Klaim
+    batas = RAW.index("Potensi Klaim")
+    for judul, awal, akhir in [("Blok 1", 2, batas), ("Blok 2", batas, len(RAW))]:
+        lines = [DB[awal:akhir], RAW[awal:akhir]] if header else []
+        lines += [[cell_text(v, koma) for v in row[awal:akhir]] for row in rows]
+        st.markdown(f"**{judul}: {DB[awal]} sampai {DB[akhir - 1]}**")
+        st.code("\n".join("\t".join(x) for x in lines), language=None)
     st.download_button("Download Excel", to_excel(df), f"EWS_{kapal}.xlsx",
                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                        key="ews_download")
